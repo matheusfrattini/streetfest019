@@ -6,3 +6,14 @@ out
 .DS_Store
 out/
 originals/
+
+# Configura??es locais de assistentes
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+.claude.json
+.npm-cache/
+# Local-only editor and assistant settings
+.vscode/settings.json
+skills-lock.json

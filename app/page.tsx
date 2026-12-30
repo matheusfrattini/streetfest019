@@ -52,6 +52,19 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="youtube" style={{ "--acc": "var(--vermelho)" } as CSSProperties}>
+        <div className="wrap">
+          <p className="label" data-reveal>Street Fest no YouTube</p>
+          <Titulo>Veja o Street Fest em movimento</Titulo>
+          <div className="video-destaque">
+            <a className="video-destaque-link" href="https://www.youtube.com/watch?v=Zf3az0FkCKo" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao vídeo do Street Fest no YouTube, em uma nova aba">
+              <span className="video-destaque-play" aria-hidden="true">▶</span><span>Assistir no YouTube ↗</span>
+            </a>
+          </div>
+          <a className="btn btn-primary video-inscrever" href="https://www.youtube.com/@StreetFEST019" target="_blank" rel="noopener noreferrer"><span>Inscreva-se no canal ↗</span></a>
+        </div>
+      </section>
+
       {/* As 10 linguagens fecham a home desde que a página O que fazemos saiu. */}
       <section id="frentes" style={{ "--acc": "var(--roxo)" } as CSSProperties}>
         <div className="wrap">

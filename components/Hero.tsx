@@ -67,6 +67,7 @@ export default function Hero() {
 
         {/* Só aparece quando o crédito oficial existir. */}
         {home.creditoApoio && <p className="hero-credito">{home.creditoApoio}</p>}
+        <a className="hero-explorar" href="#na-rua">Explorar <span aria-hidden="true">?</span></a>
       </div>
     </section>
   );

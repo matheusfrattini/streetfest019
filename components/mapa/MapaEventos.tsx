@@ -7,10 +7,7 @@
    funcionam com output:"export". O voltar do navegador fecha, o link direto
    abre, e o foco fica preso enquanto está aberto.
 
-   Regra do clique: só abre quando o evento tem conteúdo de verdade —
-   descrição, foto ou vídeo. Nome e data sozinhos não bastam. Sem isso o
-   clique não faz nada e a linha de leitura avisa "em breve", para o toque
-   não parecer quebrado. */
+   Eventos com dados parciais e posições futuras podem ser abertos. */
 
 import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
@@ -31,13 +28,14 @@ export default function MapaEventos() {
   const [aberto, setAberto] = useState<Evento | null>(null);
   const [leitura, setLeitura] = useState("rest");
   const caixa = useRef<HTMLDivElement>(null);
+  const origem = useRef<HTMLElement | null>(null);
 
   /* Link direto e voltar/avançar do navegador. */
   useEffect(() => {
     const daUrl = () => {
       const n = Number(new URLSearchParams(window.location.search).get(PARAM));
       const e = Number.isFinite(n) && n > 0 ? eventoPorNumero(n) : undefined;
-      setAberto(e && temConteudo(e) ? e : null);
+      setAberto(e ?? null);
     };
     daUrl();
     window.addEventListener("popstate", daUrl);
@@ -46,8 +44,10 @@ export default function MapaEventos() {
 
   const escolher = useCallback((n: number) => {
     const e = eventoPorNumero(n);
-    /* sem conteúdo o clique é inerte: a linha de leitura já explica */
-    if (!e || !temConteudo(e)) return;
+    if (!e) return;
+    if (!document.querySelector('[role="dialog"].evt-modal')) {
+      origem.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
     setAberto(e);
     const url = new URL(window.location.href);
     url.searchParams.set(PARAM, String(n).padStart(2, "0"));
@@ -61,7 +61,8 @@ export default function MapaEventos() {
       url.searchParams.delete(PARAM);
       window.history.pushState({}, "", url);
     }
-    caixa.current?.focus();
+    if (origem.current?.isConnected) origem.current.focus();
+    else caixa.current?.focus();
   }, []);
 
   /* A leitura ganha " · em breve" quando a quadra sob o ponteiro não tem o
@@ -75,17 +76,17 @@ export default function MapaEventos() {
       <MapaBairro aoEscolher={escolher} aoLer={setLeitura} />
 
       <p className="mapa-leitura" role="status" aria-live="polite">
-        {linha}
+        {leitura === "rest" ? "" : linha}
       </p>
 
       <AnimatePresence>
-        {aberto && <Modal e={aberto} onFechar={fechar} key={aberto.numero} />}
+        {aberto && <Modal e={aberto} onFechar={fechar} onNavegar={escolher} />}
       </AnimatePresence>
     </div>
   );
 }
 
-function Modal({ e, onFechar }: { e: Evento; onFechar: () => void }) {
+function Modal({ e, onFechar, onNavegar }: { e: Evento; onFechar: () => void; onNavegar: (n: number) => void }) {
   const reduzir = useReducedMotion();
   const fecharRef = useRef<HTMLButtonElement>(null);
   const painelRef = useRef<HTMLDivElement>(null);
@@ -120,6 +121,13 @@ function Modal({ e, onFechar }: { e: Evento; onFechar: () => void }) {
       window.removeEventListener("keydown", onKey);
     };
   }, [onFechar]);
+
+  useEffect(() => {
+    const ativo = document.activeElement;
+    if (ativo instanceof HTMLButtonElement && ativo.disabled && painelRef.current?.contains(ativo)) {
+      fecharRef.current?.focus();
+    }
+  }, [e.numero]);
 
   const rotulo = `Evento ${String(e.numero).padStart(2, "0")}`;
   /* data e local viram uma linha só, e cada metade só entra se existir */
@@ -160,7 +168,7 @@ function Modal({ e, onFechar }: { e: Evento; onFechar: () => void }) {
         </header>
 
         <div className="lng-corpo">
-          {e.descricao && <p className="lng-resumo evt-descricao">{e.descricao}</p>}
+          {e.descricao ? <p className="lng-resumo evt-descricao">{e.descricao}</p> : <p className="lng-resumo evt-descricao">{e.nome ? "Mais informações em breve." : "Informações deste evento em breve."}</p>}
 
           {e.video && (
             <video className="evt-video" src={e.video} controls playsInline preload="metadata" />
@@ -184,6 +192,10 @@ function Modal({ e, onFechar }: { e: Evento; onFechar: () => void }) {
             </div>
           )}
         </div>
+        <nav className="evt-navegacao" aria-label="Navegar entre eventos">
+          <button type="button" disabled={e.numero <= 1} onClick={() => onNavegar(e.numero - 1)}><span aria-hidden="true">←</span> Evento anterior</button>
+          <button type="button" disabled={e.numero >= 15} onClick={() => onNavegar(e.numero + 1)}>Próximo evento <span aria-hidden="true">→</span></button>
+        </nav>
       </motion.div>
     </motion.div>
   );

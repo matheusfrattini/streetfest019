@@ -1,53 +1,25 @@
-"use client";
+﻿"use client";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
+import { eventos, formatarData } from "@/data/eventos";
+const Cidade = dynamic(() => import("./Cidade3D"), { ssr: false });
 
-/* O mapa do bairro: 15 quadras, uma por evento.
-
-   O módulo é autocontido e mexe no DOM direto, então entra por import
-   dinâmico dentro do efeito — não dá para ele rodar no servidor, e assim
-   também fica fora do bundle da primeira pintura.
-
-   O site é claro, então o módulo roda no tema light, e o container define
-   --hairline-plate com o mesmo fundo da seção: sem isso o mapa desenha a
-   própria placa e aparece um retângulo de outro tom no meio da página. */
-
-import { useEffect, useRef } from "react";
-
-export default function MapaBairro({
-  aoEscolher,
-  aoLer,
-}: {
-  aoEscolher?: (n: number) => void;
-  aoLer?: (texto: string) => void;
-}) {
-  const caixa = useRef<HTMLDivElement>(null);
-  /* os callbacks ficam em ref para o mapa não ser remontado quando o pai
-     recria as funções a cada render */
-  const escolher = useRef(aoEscolher);
-  const ler = useRef(aoLer);
-  escolher.current = aoEscolher;
-  ler.current = aoLer;
-
-  useEffect(() => {
-    const el = caixa.current;
-    if (!el) return;
-    let vivo = true;
-    let mapa: { destruir: () => void } | null = null;
-
-    import("./bairro-mapa.js").then(({ montarBairro }) => {
-      if (!vivo || !caixa.current) return;
-      mapa = montarBairro(caixa.current, {
-        tema: "light",
-        alcance: 48,
-        aoEscolher: (n: number) => escolher.current?.(n),
-        aoLer: (texto: string) => ler.current?.(texto),
-      });
-    });
-
-    return () => {
-      vivo = false;
-      mapa?.destruir();
-    };
-  }, []);
-
-  return <div className="mapa-bairro" ref={caixa} />;
+export default function MapaBairro({aoEscolher,aoLer}:{aoEscolher?:(n:number)=>void;aoLer?:(texto:string)=>void}) {
+ const caixa=useRef<HTMLDivElement>(null); const detalhe=useRef<HTMLButtonElement>(null); const [visivel,setVisivel]=useState(false); const [webgl,setWebgl]=useState(true); const [reduzir,setReduzir]=useState(false);
+ const [ativo,setAtivo]=useState<number|null>(null); const [selecionado,setSelecionado]=useState<number|null>(null); const [lista,setLista]=useState(false);
+ useEffect(()=>{const observer=new IntersectionObserver(([e])=>setVisivel(e.isIntersecting),{rootMargin:"200px"});if(caixa.current)observer.observe(caixa.current);try{const c=document.createElement("canvas");setWebgl(Boolean(c.getContext("webgl2")||c.getContext("webgl")))}catch{setWebgl(false)} const mq=window.matchMedia("(prefers-reduced-motion: reduce)");const atualizar=()=>setReduzir(mq.matches);atualizar();mq.addEventListener("change",atualizar);return()=>{observer.disconnect();mq.removeEventListener("change",atualizar);document.body.style.cursor=""}},[]);
+ useEffect(()=>{if(selecionado!==null) detalhe.current?.focus({preventScroll:true})},[selecionado]);
+ const apontar=(n:number)=>{if(selecionado!==null)return;setAtivo(n);aoLer?.(`evento ${String(n).padStart(2,"0")}`)};
+ const selecionar=(n:number)=>{setAtivo(n);setSelecionado(n);setLista(false);aoLer?.(`evento ${String(n).padStart(2,"0")}`)};
+ const voltar=()=>{setSelecionado(null);setAtivo(null);aoLer?.("rest")};
+ const atual=eventos.find(e=>e.numero===(selecionado??ativo));
+ return <div className="bairro-experiencia" ref={caixa}>
+  <div className="bairro-cena">
+   {visivel&&webgl&&<Cidade ativo={selecionado??ativo} selecionado={selecionado} aoApontar={apontar} aoEscolher={selecionar} reduzir={reduzir}/>}
+   <div className="bairro-legenda"><span>STREET FEST 019 / CAMPINAS</span><strong>Uma cidade.<br/>Muitas histórias.</strong><small>{webgl?"Toque ou clique em um quarteirão":"Explore os eventos pela lista"}</small></div>
+   <div className="bairro-cena-controles"><button type="button" aria-expanded={lista} aria-controls="lista-eventos-mapa" onClick={()=>setLista(v=>!v)}>{lista?"Fechar lista":"Explorar eventos"} <span aria-hidden="true">↗</span></button>{selecionado!==null&&<button type="button" onClick={voltar}>← Visão geral</button>}</div>
+  </div>
+  {lista&&<div id="lista-eventos-mapa" className="bairro-lista" aria-label="Lista de eventos">{eventos.map(e=><button type="button" key={e.numero} onFocus={()=>apontar(e.numero)} onClick={()=>{selecionar(e.numero);caixa.current?.querySelector(".bairro-cena")?.scrollIntoView({behavior:reduzir?"auto":"smooth",block:"center"})}}><span>{String(e.numero).padStart(2,"0")}</span><strong>{e.nome??"Em breve"}</strong><span aria-hidden="true">↗</span></button>)}</div>}
+  <div className="bairro-detalhe" aria-live="polite">{atual?<><div><span className="bairro-numero">QUARTEIRÃO {String(atual.numero).padStart(2,"0")}</span><strong>{atual.nome??"Em breve"}</strong><span>{[atual.data&&formatarData(atual.data),atual.local].filter(Boolean).join(" · ")}</span></div>{selecionado!==null&&<button ref={detalhe} type="button" onClick={()=>aoEscolher?.(selecionado)}>Conhecer evento <span aria-hidden="true">↗</span></button>}</>:<span>Escolha um quarteirão para descobrir sua história.</span>}</div>
+ </div>;
 }

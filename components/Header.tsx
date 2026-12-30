@@ -76,7 +76,7 @@ export default function Header() {
         </button>
         <nav id="menu-principal" className={"menu" + (aberto ? " aberto" : "")}>
           {links.map((l) => (
-            <Link key={l.href} href={l.href} onClick={() => setAberto(false)}>
+            <Link key={l.href} href={l.href} aria-current={pathname === l.href ? "page" : undefined} onClick={() => setAberto(false)}>
               {l.label}
             </Link>
           ))}

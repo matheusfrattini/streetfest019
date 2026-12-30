@@ -1,0 +1,40 @@
+const { chromium } = require('playwright');
+(async () => {
+  const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  for (const [width, height] of [[1440, 900], [390, 844], [360, 800]]) {
+    const page = await browser.newPage({ viewport: { width, height }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => { if (response.status() === 404 && response.url().includes('localhost:3000')) errors.push(`404 ${response.url()}`); });
+    await page.goto('http://localhost:3000/contato', { waitUntil: 'networkidle', timeout: 60000 });
+    await page.screenshot({ path: `screenshots/contato-atual-${width}.png`, fullPage: true });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
+    await page.locator('[name=nome]').fill('Pessoa Teste');
+    await page.locator('[name=email]').fill('teste@example.com');
+    await page.locator('[name=telefone]').fill('19999999999');
+    await page.locator('[name=mensagem]').fill('Quero conversar sobre uma parceria.');
+    await page.locator('.contato-preparar').click();
+    const status = await page.locator('.contato-resultado').innerText();
+    const wa = await page.locator('.contato-whatsapp').getAttribute('href');
+    if (!status.includes('ainda não está configurada') || !wa.startsWith('https://wa.me/5519991206704?text=')) throw new Error('Contato sem configuração falhou: ' + status);
+    const links = await page.locator('.apoio-lista a').count();
+    const allSupporters = await page.locator('.apoio-lista li').count();
+    if (links !== 5 || allSupporters !== 6) throw new Error('Apoiadores incorretos');
+    await page.goto('http://localhost:3000/eventos?evento=01', { waitUntil: 'domcontentloaded', timeout: 90000 });
+    const dialog = page.getByRole('dialog'); await dialog.waitFor();
+    if (!(await dialog.textContent()).includes('Plaza Sessions')) throw new Error('Modal não abriu');
+    await page.screenshot({ path: `screenshots/modal-atual-${width}.png` });
+    await page.locator('.evt-navegacao button').nth(1).focus();
+    await page.keyboard.press('Enter');
+    if (!(await dialog.textContent()).includes('Seminário')) throw new Error('Navegação do modal falhou');
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
+    await page.goto('http://localhost:3000/', { waitUntil: 'domcontentloaded', timeout: 90000 });
+    await page.locator('#youtube').scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `screenshots/youtube-atual-${width}.png` });
+    console.log(JSON.stringify({ width, overflow, supporters: allSupporters, errors }));
+    if (overflow || errors.length) process.exitCode = 1;
+    await page.close();
+  }
+  await browser.close();
+})().catch(error => { console.error(error); process.exit(1); });

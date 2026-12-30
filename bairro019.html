@@ -1,0 +1,91 @@
+<!doctype html><html lang="pt-BR"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>Street Fest 019 • Onde a rua virou nossa</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff5dc;background:#151413;font:16px Arial,sans-serif}main{max-width:1440px;margin:auto;padding:24px 4vw}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}h1{font:1000 clamp(26px,4vw,62px)/1 Impact,Arial;letter-spacing:-.05em;margin:9px 0;text-transform:uppercase}b{color:#ff633e}small,label,button{font: bold 12px monospace;letter-spacing:.03em}button,label{cursor:pointer;border:1px solid #ffffff42;background:#211f1c;color:inherit;padding:11px 14px;border-radius:6px}button:hover,label:hover,button[aria-pressed=true]{background:#ff6036;color:#161411}#stage{position:relative;overflow:hidden;background:radial-gradient(ellipse,#333b3c,#1d2021 73%);border:1px solid #ffffff17;border-radius:14px;margin:14px 0;isolation:isolate}svg{display:block;width:100%;height:clamp(365px,56vh,760px)}.lot{cursor:pointer;outline:none;transition:opacity .2s}.lift{transition:transform .28s}.on .lift{transform:translateY(-22px)}.dim{opacity:.53}.on .ring,.lot:focus-visible .ring{stroke:#ffec76;stroke-width:5}.on .num{fill:#ffe864}.on text{fill:#131313}#cam{transform-origin:0 0;transition:transform .65s cubic-bezier(.22,.68,.22,1)}.start{animation:arrive 5s both}@keyframes arrive{0%{transform:scale(1.85) translate(-30px,-16px)}85%,100%{transform:scale(1)}}#note{position:absolute;left:14px;bottom:10px;color:#e3dece;font:12px monospace;pointer-events:none}footer{padding:16px 0;border-bottom:1px solid #ffffff33}h2{font-size:clamp(18px,2vw,31px);margin:6px 0}p{color:#cfc8ba;margin:4px 0;line-height:1.4}#keys{display:flex;gap:6px;overflow:auto;padding:14px 0}#keys button{flex:1;padding:11px;min-width:42px}video{position:absolute;inset:0;width:100%;height:100%;background:#17191a;object-fit:contain;pointer-events:none} [hidden]{display:none!important}label:focus-within{outline:2px solid yellow}input{position:absolute;opacity:0;width:1px}#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;padding:15px}#list button{text-align:left;line-height:1.5}.embed main{padding:0}.embed header>div,.embed label{display:none}.embed svg{height:52vh}.embed #stage{margin:6px 0}
+@media(max-width:650px){main{padding:15px}svg{height:320px}#note{font-size:10px}button,label{padding:10px}footer>div:first-child{width:100%}#keys{display:grid;grid-template-columns:repeat(8,1fr)}#keys button{min-width:0;padding:9px 0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main><header><div><small><b>STREET FEST 019</b>　/　CAMPINAS • SP</small><h1>Onde a rua virou <b>nossa.</b></h1></div><nav><button id=replay>↻ Abertura</button><button id=reset>Visão geral</button><button id=toggle>Lista</button></nav></header>
+<div id=stage><svg viewBox="-545 -345 1090 675" aria-label="Bairro com 15 quarteirões"><g id="cam"></g></svg><div id=list hidden></div><div id=note>Selecione um quarteirão • 01 — 15</div><video muted playsinline hidden></video></div>
+<footer><div aria-live=polite><small id=index></small><h2 id=name></h2><p id=info></p></div><nav><button id=prev aria-label=Anterior>←</button><button id=next aria-label=Próximo>→</button><button id=details hidden>Ver evento ↗</button></nav></footer>
+<div id=keys></div><div class=row><small id=state>15 QUARTEIRÕES　 /　 ORDEM PROVISÓRIA</small><label>Testar vídeo local<input type=file accept="video/mp4,video/webm"></label></div></main>
+<script>
+const data=[{"numero":1,"nome":"Plaza Sessions","data":"2025-04-12","local":"Pista de Skate Plaza 0800"},{"numero":2,"nome":"1º Seminário Skate Campinas","data":"2025-08-15","local":"Auditório FEF/Unicamp"},{"numero":3,"nome":"3º Seminário Campinas Games — edição Esportes","data":"2024-08-30","local":"Câmara Municipal de Campinas"},{"numero":4,"nome":"Festival A Rua É Nóis","data":"2026-02-07","local":"Estação Cultura"}];
+const pad=n=>String(n).padStart(2,'0');
+function city(){
+let html='',seed=19;const random=()=>((seed=seed*16807%2147483647)/2147483647),pick=a=>a[Math.floor(random()*a.length)];
+const P=(x,y,z=0)=>[+(x*.97-y*.79).toFixed(2),+(x*.404+y*.505-z).toFixed(2)]
+const poly=(p,c,attr='')=>html+='<polygon points="'+p.map(a=>P(...a)).join(' ')+'" fill="'+c+'" '+attr+'/>'
+function tile(x,y,z,w,d,c,attr){poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c,attr)}
+function box(x,y,z,w,d,h,c,a,b){poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],b);poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],a);tile(x,y,z+h,w,d,c)}
+function tree(x,y,z=0){box(x,y,z,4,4,18,'#6b4931','#815b3c','#53372e');for(let [a,b,r,c] of [[0,13,13,'#325844'],[4,17,10,'#548151'],[-3,22,9,'#84a552'],[-2,27,5,'#b9c965']]){let [i,j]=P(x,y,z+b);html+='<circle cx="'+(i+a)+'" cy="'+j+'" r="'+r+'" fill="'+c+'"/>'}}
+let palette=['#ec7043','#ffbc54','#71baba','#dd5753','#7ab3d9','#eb9563','#ecd7ad','#91bd8c'];
+function house(x,y,w,d,h,c){
+box(x,y,0,w,d,h,'#a79179',c,'#98634b')
+for(let k=0;k<h-9;k+=16){
+for(let u=4;u<w-6;u+=11){let door=u==4&&k==0;box(x+u,y+d,k+(door?0:5),7,1,door?13:7,'#eed3ab',door?'#463938':pick(['#283f4b','#ffdc88','#3c5861']),'#4d443c')}
+box(x+w,y+4,k+5,1,7,7,'#fff0b9','#70402d','#39424a')}
+box(x-1,y-1,h,w+2,d+2,2,'#e6d0a8','#ffdfb1','#a0735b')
+if(random()<.62){let t=h+2;poly([[x,y,t],[x+w,y,t],[x+w,y+d/2,t+7],[x,y+d/2,t+7]],'#ac4931');poly([[x+w,y,t],[x+w,y+d,t],[x+w,y+d/2,t+7]],'#f4ae71');poly([[x,y+d/2,t+7],[x+w,y+d/2,t+7],[x+w,y+d,t],[x,y+d,t]],'#df7649');for(let a=2;a<w;a+=4)poly([[x+a,y+d/2,t+7],[x+a+.8,y+d/2,t+7],[x+a+.8,y+d,t],[x+a,y+d,t]],'#bc5637')}
+else box(x+6,y+6,h+2,11,11,8,'#6ab5ce','#327ca7','#245673')
+}
+box(-307,-186,-21,614,372,15,'#454449','#282627','#171b21')
+for(let x=-300;x<=300;x+=120)for(let y=-175;y<180;y+=17)tile(x,y,-5,1,8,'#ccc49e')
+for(let y=-180;y<=180;y+=120)for(let x=-293;x<295;x+=17)tile(x,y,-5,8,1,'#ccc49e')
+let locations=[]
+for(let j=0;j<3;j++)for(let i=0;i<5;i++){
+let n=1+i+j*5,[u,v]=P((i-2)*120,(j-1)*120);locations.push([u,v])
+html+='<g transform="translate('+u+' '+v+')" class="lot" data-n="'+n+'" role="button" tabindex="0" aria-label="Quarteirão '+pad(n)+'"><g class="lift">'
+box(-50,-50,-6,100,100,6,'#b7a68b','#776a5a','#514b44')
+tile(-50,-50,0,100,100,'none','class="ring" stroke="#e1cead" stroke-width="1.5"')
+tile(-45,-45,0,90,90,'#8c816f')
+for(let b=0;b<3;b++)for(let a=0;a<3;a++){
+let x=-43+a*30,y=-43+b*30;
+if((a==1&&b==1)||(n==8&&b>0)){tile(x,y,0,29,29,n==8?'#7b9259':'#d3af75');if(a!=1)tree(x+10,y+13);continue}
+if(random()<.23||a==2&&b==2){tree(x+12,y+12);continue}
+house(x,y,23+random()*6,22+random()*6,16*(1+Math.floor(random()*(b===2?2:3))),pick(palette))
+}
+html+='</g></g>'
+}
+locations.forEach(([u,v],i)=>{html+='<g data-n="'+(i+1)+'" class="pin" transform="translate('+u+' '+(v+22)+')" style="cursor:pointer"><rect x="-18" y="-14" width="36" height="26" rx="7" fill="#171817" stroke="#ffedc2" class="num"/><text text-anchor="middle" y="5" font-size="15" font-family="monospace" font-weight="bold" fill="#fff6db">'+pad(i+1)+'</text></g>'})
+return {html,locations}}
+const $=s=>document.querySelector(s),cam=$('#cam'),svg=$('svg'),video=$('video'),scene=city(),embed=parent!==window;
+cam.innerHTML=scene.html;
+if(embed)document.body.className='embed'
+let active=0,hover=0,src='',timer;
+const send=(type,n)=>{if(embed)parent.postMessage({street019:type,n},location.origin)}
+function show(n){
+let e=data.find(e=>e.numero===n)
+document.querySelectorAll('[data-n]').forEach(g=>{g.classList.toggle('on',+g.dataset.n===n);g.classList.toggle('dim',!!n&&+g.dataset.n!==n)})
+document.querySelectorAll('#keys button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i+1===n)))
+$('#index').textContent=n?'QUARTEIRÃO '+pad(n)+' / 15':'CAMPINAS • SP'
+$('#name').textContent=n?e?.nome||'Evento '+pad(n):'Explore o bairro'
+$('#info').textContent=n?[e?.data&&e.data.split('-').reverse().join('/'),e?.local,e?.descricao].filter(Boolean).join(' • ')||'Informações em breve.':'Toque em um número ou use as setas para conhecer os eventos.'
+$('#details').hidden=!(embed&&e?.conteudo&&n===active)
+send('ler',n)
+}
+function stop(){clearTimeout(timer);cam.classList.remove('start');video.pause();video.hidden=true}
+function select(n){stop();hover=0;active=n;let [x,y]=scene.locations[n-1]||[0,0];cam.style.transform=n?'scale(1.7) translate('+(-x)+'px,'+(y*-1+18)+'px)':'none';show(n)}
+function list(on){$('#list').hidden=!on;svg.style.display=on?'none':'block';$('#note').hidden=on;$('#toggle').textContent=on?'Mapa':'Lista'}
+function build(){
+$('#list').replaceChildren();$('#keys').replaceChildren()
+for(let n=1;n<=15;n++)for(let target of ['#list','#keys']){
+let b=document.createElement('button');b.textContent=pad(n)+(target==='#list'?' · '+(data.find(e=>e.numero===n)?.nome||'Em breve'):'');b.onclick=()=>{list(false);select(n)};$(target).append(b)}
+}
+cam.onpointerover=e=>{let n=+e.target.closest('[data-n]')?.dataset.n;if(e.pointerType==='mouse'&&!active&&n&&n!==hover){hover=n;show(n)}}
+svg.onpointerleave=()=>{hover=0;show(active)}
+cam.onclick=e=>{let n=+e.target.closest('[data-n]')?.dataset.n;select(n&&n!==active?n:0)}
+cam.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();select(+e.target.dataset.n)}}
+$('#reset').onclick=()=>{list(false);select(0)}
+$('#toggle').onclick=()=>{stop();list($('#list').hidden)}
+$('#prev').onclick=()=>select(active>1?active-1:15)
+$('#next').onclick=()=>select(active%15+1)
+$('#details').onclick=()=>send('abrir',active)
+document.onkeydown=e=>{if(e.key==='Escape')$('#reset').click();if(e.key==='ArrowLeft')$('#prev').click();if(e.key==='ArrowRight')$('#next').click()}
+function intro(){select(0);list(false);if(src){video.hidden=false;video.currentTime=0;video.play().catch(()=>{video.hidden=true;$('#state').textContent='Vídeo indisponível. Mapa pronto.'});return}
+cam.getBoundingClientRect();cam.classList.add('start');timer=setTimeout(stop,5050)}
+video.onended=()=>video.hidden=true
+$('input').onchange=e=>{let file=e.target.files[0];if(!file)return;if(src)URL.revokeObjectURL(src);src=URL.createObjectURL(file);video.src=src;intro()}
+$('#replay').onclick=intro
+window.onmessage=e=>{if(!embed||e.origin!==location.origin||e.source!==parent||!Array.isArray(e.data?.eventos))return;data.splice(0,data.length,...e.data.eventos);build();show(active)}
+build();show(0);send('ready',0);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)intro()
+</script></html>
