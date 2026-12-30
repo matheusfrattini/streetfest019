@@ -1,5 +1,8 @@
 "use client";
 
+import IconeSeta from "@/components/IconeSeta";
+
+
 /* O mapa mais a mini-página de cada evento.
 
    Mesmo padrão do modal das frentes: estado de cliente espelhado em
@@ -193,8 +196,8 @@ function Modal({ e, onFechar, onNavegar }: { e: Evento; onFechar: () => void; on
           )}
         </div>
         <nav className="evt-navegacao" aria-label="Navegar entre eventos">
-          <button type="button" disabled={e.numero <= 1} onClick={() => onNavegar(e.numero - 1)}><span aria-hidden="true">←</span> Evento anterior</button>
-          <button type="button" disabled={e.numero >= 15} onClick={() => onNavegar(e.numero + 1)}>Próximo evento <span aria-hidden="true">→</span></button>
+          <button type="button" disabled={e.numero <= 1} onClick={() => onNavegar(e.numero - 1)}><IconeSeta direcao="esquerda" /> Evento anterior</button>
+          <button type="button" disabled={e.numero >= 15} onClick={() => onNavegar(e.numero + 1)}>Próximo evento <IconeSeta direcao="direita" /></button>
         </nav>
       </motion.div>
     </motion.div>

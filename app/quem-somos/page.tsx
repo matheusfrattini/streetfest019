@@ -6,9 +6,12 @@ import OrganizadoresVinil from "@/components/OrganizadoresVinil";
 import SprayScroll from "@/components/SprayScroll";
 import { organizadores } from "@/data/organizadores";
 import { institucional } from "@/data/institucional";
+import { urlPublica } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Quem Somos — Street Fest 019",
+  description: "Conheça a história, os princípios e a equipe do Street Fest 019, projeto cultural de Campinas dedicado à cultura de rua e às juventudes.",
+  ...(urlPublica("quem-somos") ? { alternates: { canonical: urlPublica("quem-somos") } } : {}),
 };
 
 export default function QuemSomosPage() {
@@ -68,10 +71,6 @@ export default function QuemSomosPage() {
           </p>
           <Titulo>Quem faz o Street Fest</Titulo>
           <OrganizadoresVinil organizadores={organizadores} titulo="Quem faz o Street Fest" />
-          <p className="pend" data-reveal>
-            Fotos são recortes provisórios do portfólio · pendente dos organizadores: apresentação,
-            realizações e Instagram
-          </p>
         </div>
       </section>
     </>

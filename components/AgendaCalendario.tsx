@@ -1,5 +1,8 @@
 "use client";
 
+import IconeSeta from "@/components/IconeSeta";
+
+
 /* A agenda: um mês por vez, com o macaco carimbado em cima de cada dia que
    tem evento marcado.
 
@@ -91,7 +94,7 @@ export default function AgendaCalendario() {
             disabled={!podeVoltar}
             onClick={() => setVisto(somar(mes, -1))}
           >
-            ←
+            <IconeSeta direcao="esquerda" />
           </button>
           <h3 className="agenda-mes" aria-live="polite">
             {nomeMes(mes)}
@@ -102,7 +105,7 @@ export default function AgendaCalendario() {
             aria-label="Próximo mês"
             onClick={() => setVisto(somar(mes, 1))}
           >
-            →
+            <IconeSeta direcao="direita" />
           </button>
         </div>
 

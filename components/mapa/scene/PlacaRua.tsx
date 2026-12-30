@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import IconeSeta from "@/components/IconeSeta";
 
 import { Html } from "@react-three/drei";
 import { useEffect, useState } from "react";
@@ -17,7 +18,7 @@ export default function PlacaRua() {
     <Html position={[0,1.2,0]} center zIndexRange={[30,20]} style={{pointerEvents:"auto"}}>
       <div className="placa-rua" onPointerDown={event=>event.stopPropagation()} onClick={event=>event.stopPropagation()} onKeyDown={event=>{if(event.key==="Escape")setAberta(false)}}>
         <button type="button" className="placa-rua-nome" aria-expanded={aberta} aria-controls="placa-rua-informacoes" aria-label="Rua Street Fest: ver informações" onClick={()=>setAberta(v=>!v)}>
-          <span>STREET FEST</span><span aria-hidden="true" className="placa-rua-seta">↗</span>
+          <span>STREET FEST</span><span className="placa-rua-seta"><IconeSeta /></span>
         </button>
         <div id="placa-rua-informacoes" className={"placa-rua-info"+(aberta?" aberta":"")} aria-hidden={!aberta}>
           <span>BAIRRO</span><strong>A Rua é Nossa</strong><span>CIDADE</span><strong>019</strong>

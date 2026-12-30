@@ -21,6 +21,23 @@ Rotas: `/` (hero, galeria e as 10 linguagens em `#frentes`), `/quem-somos`
 (`#equipe`), `/eventos` (mapa e agenda), `/tag` e `/contato`. Eventos são
 cadastrados à mão em `data/eventos.ts`.
 
+## Busca e medição
+
+O sitemap é gerado em `/sitemap.xml` dentro da base de publicação. Para o build
+do GitHub Pages, o endereço padrão é `https://matheusfrattini.github.io/streetfest019`;
+confirme se é o endereço público efetivo antes de publicar. Para outro domínio,
+defina `NEXT_PUBLIC_SITE_URL` no ambiente de build com a URL pública completa,
+incluindo eventual caminho de base e sem barra final, e gere o site novamente.
+Sem essa variável fora do build para Pages, não são emitidas URLs canônicas e o
+sitemap fica vazio, evitando anunciar um endereço inventado. Envie o sitemap à
+propriedade correspondente no Search Console depois da publicação. Em GitHub
+Pages de projeto, o `robots.txt` sob o caminho do repositório não controla o
+domínio inteiro; não se deve depender dele para anunciar o sitemap.
+
+O Google Analytics ainda não coleta dados: é necessário confirmar a propriedade,
+o ID de medição e a configuração de privacidade antes da integração. A proposta
+de apresentação e divulgação para revisão está em `PROPOSTA-GELSON-SEO-GEO.md`.
+
 ## Configuração futura do formulário de contato
 
 O formulário prepara o texto para WhatsApp, mas a pessoa deve abrir o aplicativo e confirmar o envio. A gravação na planilha só funciona depois da configuração abaixo; sem ela, o site informa que a planilha ainda não está disponível.

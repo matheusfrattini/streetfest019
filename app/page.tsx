@@ -1,3 +1,4 @@
+import IconeSeta from "@/components/IconeSeta";
 import type { CSSProperties } from "react";
 import Link from "next/link";
 import Hero from "@/components/Hero";
@@ -8,6 +9,11 @@ import Titulo from "@/components/Titulo";
 import SprayScroll from "@/components/SprayScroll";
 import { frentes } from "@/data/frentes";
 import { galeria } from "@/data/galeria";
+import { urlPublica } from "@/lib/seo";
+
+export const metadata = {
+  ...(urlPublica() ? { alternates: { canonical: urlPublica() } } : {}),
+};
 
 export default function HomePage() {
   return (
@@ -57,11 +63,15 @@ export default function HomePage() {
           <p className="label" data-reveal>Street Fest no YouTube</p>
           <Titulo>Veja o Street Fest em movimento</Titulo>
           <div className="video-destaque">
-            <a className="video-destaque-link" href="https://www.youtube.com/watch?v=Zf3az0FkCKo" target="_blank" rel="noopener noreferrer" aria-label="Assistir ao vídeo do Street Fest no YouTube, em uma nova aba">
-              <span className="video-destaque-play" aria-hidden="true">▶</span><span>Assistir no YouTube ↗</span>
-            </a>
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Zf3az0FkCKo"
+              title="Vídeo do Street Fest 019 no YouTube"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
           </div>
-          <a className="btn btn-primary video-inscrever" href="https://www.youtube.com/@StreetFEST019" target="_blank" rel="noopener noreferrer"><span>Inscreva-se no canal ↗</span></a>
+          <a className="btn btn-primary video-inscrever" href="https://www.youtube.com/@StreetFEST019" target="_blank" rel="noopener noreferrer"><span>Inscreva-se no canal <IconeSeta /></span></a>
         </div>
       </section>
 
@@ -72,6 +82,12 @@ export default function HomePage() {
             Linguagens
           </p>
           <Titulo>Dez jeitos de ocupar a rua</Titulo>
+          <p className="lede" data-reveal>
+            A cultura de rua reúne diferentes formas de criar, aprender e estar junto. Conheça as
+            linguagens que se encontram no Street Fest 019: cada uma abre caminhos para expressar
+            ideias, valorizar histórias e fortalecer comunidades. Ao apoiar esses encontros,
+            ajudamos jovens a olhar para a realidade com curiosidade e a construir o futuro coletivo.
+          </p>
           <FrentesLinguagens frentes={frentes} />
         </div>
       </section>

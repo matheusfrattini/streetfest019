@@ -1,5 +1,9 @@
 "use client";
 
+import IconeWhatsapp from "@/components/IconeWhatsapp";
+
+
+
 import { useState, type FormEvent } from "react";
 
 type DadosContato = { nome: string; email: string; telefone: string; mensagem: string };
@@ -60,6 +64,6 @@ export default function FormularioContato() {
       {estado === "nao-configurado" && <p>A planilha ainda não está configurada. Abra o WhatsApp e confirme o envio da mensagem.</p>}
       {estado === "erro" && <p>Não foi possível confirmar o registro na planilha. Você pode tentar novamente ou continuar pelo WhatsApp.</p>}
     </div>
-    {mensagemPronta && estado !== "enviando" && <a className="btn btn-ghost contato-whatsapp" href={`https://wa.me/5519991206704?text=${encodeURIComponent(mensagemPronta)}`} target="_blank" rel="noopener noreferrer"><span>Abrir WhatsApp ↗</span></a>}
+    {mensagemPronta && estado !== "enviando" && <a className="btn btn-ghost contato-whatsapp btn-whatsapp" href={`https://wa.me/5519991206704?text=${encodeURIComponent(mensagemPronta)}`} target="_blank" rel="noopener noreferrer"><span><IconeWhatsapp />Abrir WhatsApp</span></a>}
   </form>;
 }

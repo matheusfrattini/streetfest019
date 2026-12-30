@@ -1,5 +1,8 @@
 "use client";
 
+import IconeSeta from "@/components/IconeSeta";
+
+
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ItemGaleria } from "@/data/galeria";
@@ -84,10 +87,10 @@ export default function GaleriaHorizontal({ itens }: { itens: ItemGaleria[] }) {
           disabled={noInicio}
           aria-label="Foto anterior"
         >
-          ←
+          <IconeSeta direcao="esquerda" />
         </button>
         <button type="button" onClick={() => mover(1)} disabled={noFim} aria-label="Próxima foto">
-          →
+          <IconeSeta direcao="direita" />
         </button>
       </div>
     </div>

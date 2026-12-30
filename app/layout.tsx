@@ -18,6 +18,14 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Street Fest 019 — Cultura de rua em movimento",
+  description: "Projeto cultural de Campinas que reúne cultura de rua, arte, esporte e juventudes em encontros e ações na comunidade.",
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: "Street Fest 019",
+    title: "Street Fest 019 — Cultura de rua em movimento",
+    description: "Cultura de rua, arte, esporte e juventudes em movimento em Campinas e região.",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

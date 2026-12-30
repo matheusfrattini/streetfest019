@@ -163,6 +163,7 @@ function Modal({
         aria-modal="true"
         aria-labelledby={`lng-${f.slug}-nome`}
         className="lng-modal"
+        data-linguagem={f.slug}
         style={{ "--p": f.cor } as CSSProperties}
         onClick={(e) => e.stopPropagation()}
         initial={reduzir ? false : { y: 48, opacity: 0 }}
@@ -225,7 +226,6 @@ function Modal({
                   sizes="(max-width:900px) 92vw, 44vw"
                   loading="lazy"
                 />
-                <figcaption>{foto.alt}</figcaption>
               </figure>
             ))}
           </div>

@@ -1,10 +1,8 @@
 /* As 10 linguagens do Street Fest 019.
    Fonte única: nenhum caminho de imagem vive espalhado em componente.
 
-   TEXTO PROVISÓRIO. Só o `resumo` tem texto, escrito por nós, falando da
-   linguagem em si — sem número, data, nome de evento ou local, e sem dizer
-   nada sobre o que o Street Fest fez. Marcado com `provisorio: true`, que o
-   modal mostra na tela. Substituir pelo texto dos organizadores.
+   Os resumos apresentam as linguagens e suas possibilidades culturais e
+   educativas, sem atribuir atividades específicas ao projeto.
 
    `comoETrabalhada` e `oQueFoiFeito` ficam null e o modal não desenha a
    seção. Os rascunhos de `comoETrabalhada` estão guardados no fim deste
@@ -73,8 +71,7 @@ export const frentes: Frente[] = [
     slug: "skate",
     nome: "Skate",
     resumo:
-      "Esporte e linguagem de rua ao mesmo tempo. O skate lê a cidade como terreno: corrimão, escada e banco viram obstáculo.",
-    provisorio: true,
+      "O skate é uma prática corporal e uma cultura que convida a olhar para a cidade de outro jeito. Em pistas e espaços urbanos, cada pessoa encontra seu estilo, aprende com as tentativas e compartilha descobertas. A convivência entre gerações fortalece o respeito, a autonomia e o cuidado com os espaços que ocupamos.",
     cor: "var(--vermelho)",
     capa: V("skate-1", "Skatista descendo o bowl com o banner do Street Fest ao fundo"),
     fotos: [
@@ -98,8 +95,7 @@ export const frentes: Frente[] = [
     slug: "basquete",
     nome: "Basquete",
     resumo:
-      "Basquete de quadra pública, jogado em meia quadra, com times pequenos e partida curta.",
-    provisorio: true,
+      "Nas quadras de bairro e nos jogos de rua, o basquete reúne movimento, criatividade e encontro. Jogar em equipe pede escuta, cooperação e respeito às diferenças, dentro e fora da quadra. É também uma forma de ocupar o espaço público e construir vínculos com a comunidade.",
     cor: "var(--amarelo)",
     capa: V("basquete-1", "Jogadora arremessando na cesta durante partida em quadra pública"),
     fotos: [
@@ -114,8 +110,7 @@ export const frentes: Frente[] = [
     slug: "breaking",
     nome: "Breaking",
     resumo:
-      "Dança nascida no hip hop, feita no chão e no giro. Cada passagem é uma resposta à anterior.",
-    provisorio: true,
+      "O breaking é uma dança da cultura hip-hop, criada por jovens negros e latinos no Bronx, em Nova York. Nas rodas e batalhas, b-boys e b-girls dialogam com a música e expressam sua identidade por meio dos movimentos. A prática une criatividade, disciplina e troca de saberes entre pessoas e gerações.",
     cor: "var(--roxo)",
     capa: V("breaking-1", "B-boy em freeze no centro da roda, com público em volta"),
     fotos: [
@@ -130,8 +125,7 @@ export const frentes: Frente[] = [
     slug: "graffiti",
     nome: "Graffiti",
     resumo:
-      "Pintura em muro e superfície urbana, do traço rápido da assinatura ao painel autoral.",
-    provisorio: true,
+      "O graffiti é uma linguagem visual que transforma letras, cores e imagens em expressão no espaço urbano. Ligado à história do hip-hop, pode contar histórias, afirmar identidades e provocar reflexões sobre a cidade. Ao criar e compartilhar sua arte, jovens exercitam o olhar crítico e dão visibilidade às vozes de suas comunidades.",
     cor: "var(--verde)",
     capa: V("graffiti-2", "Artista com lata de spray em frente a um painel colorido"),
     fotos: [
@@ -146,8 +140,7 @@ export const frentes: Frente[] = [
     slug: "dj",
     nome: "DJ",
     resumo:
-      "Quem sustenta o som: seleção, mixagem e leitura do público em tempo real.",
-    provisorio: true,
+      "DJ é quem pesquisa, seleciona e mistura sons, criando encontros entre músicas, histórias e pessoas. Na cultura hip-hop, a discotecagem ajuda a dar ritmo às rodas, danças e rimas. Ouvir, experimentar e compartilhar referências musicais abre caminhos para a criatividade e para o conhecimento de diferentes culturas.",
     cor: "var(--vermelho)",
     capa: P("dj-1", "DJ mixando nas pick-ups sob a tenda do evento", 1000, 1500),
     fotos: [
@@ -162,8 +155,7 @@ export const frentes: Frente[] = [
     slug: "mc",
     nome: "MC",
     resumo:
-      "A voz sobre a batida: rima escrita, improviso e presença no microfone.",
-    provisorio: true,
+      "MC é a pessoa que usa a voz e a palavra para se comunicar com o público, seja conduzindo uma roda, cantando rap ou improvisando rimas. Na cultura hip-hop, suas letras podem contar vivências, celebrar identidades e questionar injustiças. Escrever e ouvir outras vozes fortalece a expressão, o diálogo e o pensamento crítico.",
     cor: "var(--amarelo)",
     capa: P("mc-1", "MCs cantando ao microfone diante do público", 1398, 2097),
     fotos: [
@@ -178,8 +170,7 @@ export const frentes: Frente[] = [
     slug: "fotografia-audiovisual",
     nome: "Fotografia e Audiovisual",
     resumo:
-      "O registro do que acontece — e também uma porta de entrada técnica para quem quer trabalhar com imagem.",
-    provisorio: true,
+      "Fotografia e audiovisual contam histórias por meio de imagens, sons e diferentes pontos de vista. Na cultura de rua, ajudam a registrar encontros, preservar memórias e valorizar quem constrói a cena. Quando jovens criam suas próprias narrativas, podem compartilhar como enxergam seu território e imaginar outros futuros.",
     cor: "var(--roxo)",
     capa: V("fotografia-1", "Fotógrafo mostrando a câmera para um menino sentado ao lado"),
     fotos: [
@@ -194,8 +185,7 @@ export const frentes: Frente[] = [
     slug: "rock-banda",
     nome: "Rock e Banda",
     resumo:
-      "Banda no palco, instrumento ao vivo, volume alto. O formato mais direto de show.",
-    provisorio: true,
+      "O rock e a música em banda reúnem vozes e instrumentos para criar, interpretar e compartilhar ideias. Em diálogo com outras cenas urbanas, abrem espaço para encontros entre estilos e gerações. Tocar em grupo envolve escuta, colaboração e liberdade para experimentar e se expressar.",
     cor: "var(--verde)",
     capa: H("rock-2", "Duas vocalistas cantando no palco diante do público"),
     fotos: [
@@ -210,8 +200,7 @@ export const frentes: Frente[] = [
     slug: "video-games",
     nome: "Video Games",
     resumo:
-      "Jogo eletrônico tirado de casa e levado para a praça: console, monitor e disputa no mesmo lugar.",
-    provisorio: true,
+      "Os video games são jogos digitais que combinam histórias, desafios e formas diversas de interação. Quando compartilhados em encontros culturais, aproximam pessoas e criam espaços de convivência entre a cultura digital e a cultura de rua. Jogar junto pode estimular estratégia, criatividade, cooperação e respeito entre participantes.",
     cor: "var(--vermelho)",
     capa: P("games-2", "Jogadores diante dos monitores na área de games", 1000, 1500),
     fotos: [
@@ -244,8 +233,7 @@ export const frentes: Frente[] = [
     slug: "hq-autores-nerd",
     nome: "HQ e Autores Nerd",
     resumo:
-      "Quadrinhos, ilustração e cultura nerd produzidos por autoras e autores independentes.",
-    provisorio: true,
+      "Histórias em quadrinhos e a produção de autores da cultura nerd unem desenho, escrita e imaginação para criar personagens e mundos. Ao circular em encontros culturais, essas obras aproximam artistas independentes e leitores de diferentes comunidades. Criar e conhecer novas histórias amplia repertórios e incentiva jovens a contar as suas próprias.",
     cor: "var(--amarelo)",
     capa: V("hq-2", "Autora ao lado da banca com seus quadrinhos"),
     fotos: [

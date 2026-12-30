@@ -1,4 +1,5 @@
-﻿"use client";
+"use client";
+import IconeSeta from "@/components/IconeSeta";
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { eventos, formatarData } from "@/data/eventos";
@@ -17,9 +18,9 @@ export default function MapaBairro({aoEscolher,aoLer}:{aoEscolher?:(n:number)=>v
   <div className="bairro-cena">
    {visivel&&webgl&&<Cidade ativo={selecionado??ativo} selecionado={selecionado} aoApontar={apontar} aoEscolher={selecionar} reduzir={reduzir}/>}
    <div className="bairro-legenda"><span>STREET FEST 019 / CAMPINAS</span><strong>Uma cidade.<br/>Muitas histórias.</strong><small>{webgl?"Toque ou clique em um quarteirão":"Explore os eventos pela lista"}</small></div>
-   <div className="bairro-cena-controles"><button type="button" aria-expanded={lista} aria-controls="lista-eventos-mapa" onClick={()=>setLista(v=>!v)}>{lista?"Fechar lista":"Explorar eventos"} <span aria-hidden="true">↗</span></button>{selecionado!==null&&<button type="button" onClick={voltar}>← Visão geral</button>}</div>
+   <div className="bairro-cena-controles"><button type="button" aria-expanded={lista} aria-controls="lista-eventos-mapa" onClick={()=>setLista(v=>!v)}>{lista?"Fechar lista":"Explorar eventos"} <IconeSeta /></button>{selecionado!==null&&<button type="button" onClick={voltar}><IconeSeta direcao="esquerda" /> Visão geral</button>}</div>
   </div>
-  {lista&&<div id="lista-eventos-mapa" className="bairro-lista" aria-label="Lista de eventos">{eventos.map(e=><button type="button" key={e.numero} onFocus={()=>apontar(e.numero)} onClick={()=>{selecionar(e.numero);caixa.current?.querySelector(".bairro-cena")?.scrollIntoView({behavior:reduzir?"auto":"smooth",block:"center"})}}><span>{String(e.numero).padStart(2,"0")}</span><strong>{e.nome??"Em breve"}</strong><span aria-hidden="true">↗</span></button>)}</div>}
-  <div className="bairro-detalhe" aria-live="polite">{atual?<><div><span className="bairro-numero">QUARTEIRÃO {String(atual.numero).padStart(2,"0")}</span><strong>{atual.nome??"Em breve"}</strong><span>{[atual.data&&formatarData(atual.data),atual.local].filter(Boolean).join(" · ")}</span></div>{selecionado!==null&&<button ref={detalhe} type="button" onClick={()=>aoEscolher?.(selecionado)}>Conhecer evento <span aria-hidden="true">↗</span></button>}</>:<span>Escolha um quarteirão para descobrir sua história.</span>}</div>
+  {lista&&<div id="lista-eventos-mapa" className="bairro-lista" aria-label="Lista de eventos">{eventos.map(e=><button type="button" key={e.numero} onFocus={()=>apontar(e.numero)} onClick={()=>{selecionar(e.numero);caixa.current?.querySelector(".bairro-cena")?.scrollIntoView({behavior:reduzir?"auto":"smooth",block:"center"})}}><span>{String(e.numero).padStart(2,"0")}</span><strong>{e.nome??"Em breve"}</strong><IconeSeta /></button>)}</div>}
+  <div className="bairro-detalhe" aria-live="polite">{atual?<><div><span className="bairro-numero">QUARTEIRÃO {String(atual.numero).padStart(2,"0")}</span><strong>{atual.nome??"Em breve"}</strong><span>{[atual.data&&formatarData(atual.data),atual.local].filter(Boolean).join(" · ")}</span></div>{selecionado!==null&&<button ref={detalhe} type="button" onClick={()=>aoEscolher?.(selecionado)}>Conhecer evento <IconeSeta /></button>}</>:<span>Escolha um quarteirão para descobrir sua história.</span>}</div>
  </div>;
 }
