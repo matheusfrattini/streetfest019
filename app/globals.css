@@ -753,13 +753,20 @@ section > .wrap{position:relative;z-index:1}
 @media (max-width:540px){.lng-galeria{grid-template-columns:1fr}}
 .lng-galeria figure{margin:0}
 .lng-galeria img{width:100%;height:auto;display:block;background:var(--carvao-2)}
-.lng-modal[data-linguagem="skate"]{background:#242021;color:#fff}
-.lng-modal[data-linguagem="skate"] .lng-cab h3{color:#ff5547}
-.lng-modal[data-linguagem="skate"] .lng-resumo,
-.lng-modal[data-linguagem="skate"] .lng-secao p{color:#fff}
-.lng-modal[data-linguagem="skate"] .lng-kicker,
-.lng-modal[data-linguagem="skate"] .lng-secao h4,
-.lng-modal[data-linguagem="skate"] .lng-eventos span{color:#e6d9d3}
+.lng-modal{background:#242021;color:#fff}
+.lng-modal .lng-cab h3{color:var(--titulo-linguagem,#ff5547)}
+.lng-modal[data-linguagem="basquete"],
+.lng-modal[data-linguagem="mc"],
+.lng-modal[data-linguagem="hq-autores-nerd"]{--titulo-linguagem:#feb101}
+.lng-modal[data-linguagem="breaking"],
+.lng-modal[data-linguagem="fotografia-audiovisual"]{--titulo-linguagem:#c99aff}
+.lng-modal[data-linguagem="graffiti"],
+.lng-modal[data-linguagem="rock-banda"]{--titulo-linguagem:#6fd7ad}
+.lng-modal .lng-resumo,
+.lng-modal .lng-secao p{color:#fff}
+.lng-modal .lng-kicker,
+.lng-modal .lng-secao h4,
+.lng-modal .lng-eventos span{color:#e6d9d3}
 
 @media (prefers-reduced-motion:reduce){
   .lng-img{transition:none;scale:1}
